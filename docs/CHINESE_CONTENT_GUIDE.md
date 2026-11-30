@@ -1,11 +1,11 @@
 # Chinese pages
 
-The Chinese homepage is `/zh/`. The six paired sections use `/research/zh/`, `/scholarship/zh/`, `/teaching/zh/`,
-`/engagement/zh/`, `/pulse/zh/`, and `/about/zh/`. Each has its own static HTML,
-canonical URL, reciprocal English/Chinese language links, and `lang="zh-Hans"`.
-The homepage and all six sections have paired English and Chinese versions.
-The portfolio remains available by direct URL and
-is not added to either language's navigation or search index.
+The translated portfolio pages are retained as drafts in underscore-prefixed
+`_zh` folders beside their English pages. GitHub Pages' Jekyll build excludes
+those folders, so the public portfolio stays English-only. Do not add the draft
+pages to the sitemap, search index, alternate-language metadata, or public
+navigation unless Yupei asks to publish the Chinese version. The separately
+localized P-FACET tool guides are not part of the portfolio translation.
 
 ## Voice and evidence
 
@@ -48,8 +48,9 @@ English typefaces as part of Chinese typography maintenance. Shared
 navigation and localized search are in `script.js`; Chinese queries retain Unicode
 letters, and Chinese pages search the Chinese homepage and six Chinese sections.
 
-Pulse is generated in both languages by `scripts/update_pulse.py` from the same
-`data/pulse.json`. Do not manually translate the weekly article feed. Titles,
+Pulse is generated in English and as a Chinese draft by `scripts/update_pulse.py`
+from the same `data/pulse.json`; the Chinese draft is written to `pulse/_zh/`.
+Do not manually translate the weekly article feed. Titles,
 authors, and journals retain their source form; dates, themes, access labels,
 selection reasons, and controls are localized. The scheduled workflow commits
 both editions. Preserve the `PULSE_FEED_START` and `PULSE_FEED_END` markers.

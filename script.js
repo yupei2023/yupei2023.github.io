@@ -89,15 +89,7 @@ if ("IntersectionObserver" in window) {
 
 // Site-wide search is built in the browser from the public HTML pages. This
 // keeps the GitHub Pages site dependency-free and avoids collecting queries.
-const searchPages = isChinese ? [
-  { path: "zh/", label: "首页" },
-  { path: "research/zh/", label: "研究" },
-  { path: "scholarship/zh/", label: "学术成果" },
-  { path: "teaching/zh/", label: "教学" },
-  { path: "engagement/zh/", label: "科普与服务" },
-  { path: "pulse/zh/", label: "研究动态" },
-  { path: "about/zh/", label: "关于我" }
-] : [
+const searchPages = [
   { path: "", label: "Home" },
   { path: "research/", label: "Research" },
   { path: "p-facet/", label: "P-FACET" },
