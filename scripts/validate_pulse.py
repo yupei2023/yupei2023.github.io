@@ -11,6 +11,7 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "data" / "pulse.json"
 PAGE_PATH = ROOT / "pulse" / "index.html"
+ZH_PAGE_PATH = ROOT / "pulse" / "_zh" / "index.html"
 
 
 class PulseParser(HTMLParser):
@@ -47,7 +48,7 @@ def main():
         if parsed.scheme not in {"http", "https"} or not parsed.netloc:
             raise SystemExit("Pulse includes an unsafe article URL")
 
-    for path in (PAGE_PATH, PAGE_PATH.parent / "zh" / "index.html"):
+    for path in (PAGE_PATH, ZH_PAGE_PATH):
         page = path.read_text(encoding="utf-8")
         parser = PulseParser()
         parser.feed(page)
