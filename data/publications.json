@@ -1,0 +1,65 @@
+[
+  {
+    "id": "alise-ai-literacy",
+    "year": "2026",
+    "title": "Asking Good Questions in AI-Supported Problem Solving: A Scoping Review of AI Literacy and Information Behavior in Education",
+    "authors": "Duan, Y., & Oprean, D.",
+    "venue": "Proceedings of the ALISE Annual Conference · 2026: ALISE Proceedings, Juried Papers · Published online November 20, 2026",
+    "url": "https://doi.org/10.21900/j.alise.2026.2330",
+    "ariaLabel": "Open Asking Good Questions in AI-Supported Problem Solving on the publisher website"
+  },
+  {
+    "id": "alise-time2reflect",
+    "year": "2026",
+    "title": "Time2Reflect: A Multi-Agent AI System for Scaffolded Post-Class Reflection in STEM Graduate Education",
+    "authors": "Xue, L., Fu, D., Duan, Y., Chen, Y., & Moore, J.",
+    "venue": "Proceedings of the ALISE Annual Conference · 2026: ALISE Proceedings, Juried Papers · Published online November 20, 2026",
+    "url": "https://doi.org/10.21900/j.alise.2026.2317",
+    "ariaLabel": "Open Time2Reflect on the publisher website"
+  },
+  {
+    "id": "ivrlab",
+    "year": "2026",
+    "title": "The Role of Cognitive Load and Engagement in Students’ Adoption of an AI-Supported VR Training System",
+    "authors": "Bueno-Vesga, J. A., Xu, X., Gu, Y., He, H., Li, S., & Duan, Y.",
+    "venue": "IEEE Transactions on Visualization and Computer Graphics, 32(5), 4617–4625",
+    "url": "https://doi.org/10.1109/TVCG.2026.3680684",
+    "ariaLabel": "Open The Role of Cognitive Load and Engagement on the publisher website"
+  },
+  {
+    "id": "nursing-vr-simulation",
+    "year": "2026",
+    "title": "Training Nursing Skills in a Generative AI-Enhanced Virtual Reality Patient Encounter Simulation",
+    "authors": "He, H., Xu, X., Li, S., Bueno-Vesga, J. A., Duan, Y., & Gu, Y.",
+    "venue": "International Journal of Educational Technology in Higher Education, 23, Article 12",
+    "url": "https://doi.org/10.1186/s41239-026-00587-9",
+    "ariaLabel": "Open Training Nursing Skills on the publisher website"
+  },
+  {
+    "id": "ai-virtual-patient",
+    "year": "2026",
+    "title": "Supplementing Patient Encounter Training for Preservice Nurses: Toward an AI×VR Approach",
+    "authors": "Duan, Y., Xu, X., He, H., Gu, Y., Li, S., & Bueno-Vesga, J.",
+    "venue": "IEEE International Conference on Artificial Intelligence and Extended and Virtual Reality, 98–107 · Best Paper Nominee",
+    "url": "https://doi.org/10.1109/AIxVR67263.2026.00020",
+    "ariaLabel": "Open Supplementing Patient Encounter Training on IEEE Xplore"
+  },
+  {
+    "id": "icalt-microelectronics",
+    "year": "2025",
+    "title": "Enhancing Student Self-Efficacy and Interest in Microelectronics Through Immersive Virtual Reality",
+    "authors": "Duan, Y., Xu, X., Wang, F., Shyu, C.-R., Islam, S. K., et al.",
+    "venue": "IEEE International Conference on Advanced Learning Technologies, 308–312",
+    "url": "https://doi.org/10.1109/ICALT64023.2025.00096",
+    "ariaLabel": "Open Enhancing Student Self-Efficacy and Interest in Microelectronics on IEEE Xplore"
+  },
+  {
+    "id": "virtualgeo",
+    "year": "2025",
+    "title": "Blending Mixed Reality and Generative AI to Teach Geography",
+    "authors": "Duan, Y., Xu, X., He, H., Li, S., & Gu, Y.",
+    "venue": "Journal of Interactive Learning Research, 36(1), 83–100",
+    "url": "https://www.learntechlib.org/primary/p/225218/",
+    "ariaLabel": "Open Blending Mixed Reality and Generative AI to Teach Geography on LearnTechLib"
+  }
+]

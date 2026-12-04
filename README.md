@@ -21,6 +21,15 @@ is designed for GitHub Pages.
 Current website media, fonts, and downloadable documents are organized under
 the `assets/` directory.
 
+## Shared publication records
+
+The homepage’s “Recent scholarship” list and the Scholarship page’s “Published
+scholarship” list both read from `data/publications.json`. To add or revise a
+published work, update that file once. Put new records at the top to keep the
+lists in newest-first order. The homepage displays the first five records; the
+Scholarship page displays the full list. After the JSON change is pushed,
+GitHub Pages serves the same records on both pages automatically.
+
 ## Local preview
 
 Open `index.html` directly in a browser, or run:
