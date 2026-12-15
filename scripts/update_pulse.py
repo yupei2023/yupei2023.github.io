@@ -16,6 +16,7 @@ import urllib.request
 from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 TOPICS_PATH = ROOT / "config" / "pulse-topics.json"
@@ -27,6 +28,7 @@ API_URL = "https://api.openalex.org/works"
 START_MARKER = "    <!-- PULSE_FEED_START -->"
 END_MARKER = "    <!-- PULSE_FEED_END -->"
 ALLOWED_TYPES = {"article", "review"}
+PULSE_TIMEZONE = ZoneInfo("America/Chicago")
 
 
 def load_json(path: Path):
@@ -372,7 +374,18 @@ def write_outputs(articles: list[dict], topics: dict, today: date):
 def pulse_is_current(today: date) -> bool:
     try:
         refreshed_at = load_json(DATA_PATH)["refreshed_at"]
-        return datetime.fromisoformat(refreshed_at.replace("Z", "+00:00")).date() == today
+        refreshed_local_date = datetime.fromisoformat(refreshed_at.replace("Z", "+00:00")).astimezone(PULSE_TIMEZONE).date()
+        return refreshed_local_date == today
+    except (FileNotFoundError, KeyError, TypeError, ValueError, json.JSONDecodeError):
+        return False
+
+
+def pulse_is_current_week(today: date) -> bool:
+    try:
+        refreshed_at = load_json(DATA_PATH)["refreshed_at"]
+        refreshed_local_date = datetime.fromisoformat(refreshed_at.replace("Z", "+00:00")).astimezone(PULSE_TIMEZONE).date()
+        monday = today - timedelta(days=today.weekday())
+        return monday <= refreshed_local_date <= today
     except (FileNotFoundError, KeyError, TypeError, ValueError, json.JSONDecodeError):
         return False
 
@@ -382,10 +395,14 @@ def main() -> int:
     parser.add_argument("--date", help="Override collection date (YYYY-MM-DD) for testing")
     parser.add_argument("--input", type=Path, help="Use an OpenAlex result fixture instead of the network")
     parser.add_argument("--skip-if-current", action="store_true", help="Skip a scheduled refresh already completed today")
+    parser.add_argument("--skip-if-current-week", action="store_true", help="Skip a backup refresh if this week’s edition is already published")
     args = parser.parse_args()
-    today = date.fromisoformat(args.date) if args.date else datetime.now(timezone.utc).date()
+    today = date.fromisoformat(args.date) if args.date else datetime.now(PULSE_TIMEZONE).date()
     if args.skip_if_current and pulse_is_current(today):
         print(f"Pulse is already current for {today.isoformat()}; skipping this backup run.")
+        return 0
+    if args.skip_if_current_week and pulse_is_current_week(today):
+        print(f"Pulse is already current for the week of {(today - timedelta(days=today.weekday())).isoformat()}; skipping this backup run.")
         return 0
     topics, journals = load_json(TOPICS_PATH), load_json(JOURNALS_PATH)
     by_issn, by_name = journal_maps(journals)

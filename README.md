@@ -43,11 +43,14 @@ Then visit `http://localhost:8000`.
 ## Pulse automation
 
 `/pulse/` is refreshed by `.github/workflows/update-pulse.yml` every Monday at
-7:17 a.m. America/Chicago. The workflow uses `scripts/update_pulse.py`, the
-research themes in `config/pulse-topics.json`, and the reviewed journal list in
-`config/pulse-journals.json`. It requires the repository Actions secret
-`OPENALEX_API_KEY`. Generated records are stored in `data/pulse.json`; invalid
-or incomplete runs fail before replacing the previous edition.
+10:17 a.m. America/Chicago, with a Tuesday fallback at the same time. The
+fallback skips if the current week’s edition is already published. This covers
+GitHub Actions schedule events that are delayed or dropped. The workflow uses
+`scripts/update_pulse.py`, the research themes in `config/pulse-topics.json`,
+and the reviewed journal list in `config/pulse-journals.json`. It requires the
+repository Actions secret `OPENALEX_API_KEY`. Generated records are stored in
+`data/pulse.json`; invalid or incomplete runs fail before replacing the
+previous edition.
 
 ## Privacy and attribution
 

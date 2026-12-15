@@ -4,6 +4,8 @@ on:
   schedule:
     - cron: "17 10 * * 1"
       timezone: "America/Chicago"
+    - cron: "17 10 * * 2"
+      timezone: "America/Chicago"
   workflow_dispatch:
 
 permissions:
@@ -34,7 +36,7 @@ jobs:
 
       - name: Generate the weekly edition
         env:
-          PULSE_UPDATE_ARGS: ${{ github.event_name == 'schedule' && '--skip-if-current' || '' }}
+          PULSE_UPDATE_ARGS: ${{ github.event_name == 'schedule' && '--skip-if-current-week' || '' }}
         run: python scripts/update_pulse.py $PULSE_UPDATE_ARGS
 
       - name: Validate generated data and HTML
